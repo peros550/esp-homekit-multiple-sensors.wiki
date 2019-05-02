@@ -1,0 +1,46 @@
+Copied from [here](https://github.com/maximkulkin/esp-homekit-demo/wiki)
+
+1. Clone Repo
+```
+git clone https://github.com/peros550/esp-homekit-multiple-sensors
+cd esp-homekit-multiple-sensors
+```
+
+2. Initialize and sync all submodules (recursively):
+```shell
+git submodule update --init --recursive
+```
+
+3. Install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk), build it with `make toolchain esptool libhal STANDALONE=n`, then edit your PATH and add the generated toolchain bin directory. The path will be something like /path/to/esp-open-sdk/xtensa-lx106-elf/bin. (Despite the similar name esp-open-sdk has different maintainers - but we think it's fantastic!)
+
+4. Install [esptool.py](https://github.com/themadinventor/esptool) and make it available on your PATH. If you used esp-open-sdk then this is done already.
+5. Checkout [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos) and set SDK_PATH environment variable pointing to it.
+6. [Configure settings](https://github.com/maximkulkin/esp-homekit-demo/wiki/Configuration)
+7. Build example:
+```shell
+make -C examples/multiple_sensors
+
+or
+
+make -C examples/multiple_sensors_ac
+
+```
+8. Set ESPPORT environment variable pointing to USB device your ESP8266 is attached
+   to (assuming your device is at /dev/tty.SLAB_USBtoUART):
+```shell
+export ESPPORT=/dev/tty.SLAB_USBtoUART
+```
+9. To prevent any effects from previous firmware (e.g. firmware crashing right at
+   start), highly recommend to erase flash:
+```shell
+make -C examples/multiple_sensors erase_flash
+```
+10. Upload firmware to ESP:
+```shell
+make -C examples/multiple_sensors test
+```
+  or
+```shell
+make -C examples/multiple_sensors flash
+make -C examples/multiple_sensors monitor
+```
